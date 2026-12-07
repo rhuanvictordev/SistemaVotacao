@@ -35,9 +35,10 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Operario = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CandidatoAtivo = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.Operario = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Setor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CandidatoAtivo = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -122,24 +123,12 @@
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Operario,
+            this.Setor,
             this.CandidatoAtivo});
             this.dataGridView1.Location = new System.Drawing.Point(12, 100);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(702, 523);
             this.dataGridView1.TabIndex = 1;
-            // 
-            // Operario
-            // 
-            this.Operario.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Operario.HeaderText = "Operario";
-            this.Operario.Name = "Operario";
-            // 
-            // CandidatoAtivo
-            // 
-            this.CandidatoAtivo.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.CandidatoAtivo.HeaderText = "Candidato Ativo";
-            this.CandidatoAtivo.Name = "CandidatoAtivo";
-            this.CandidatoAtivo.Width = 79;
             // 
             // comboBox1
             // 
@@ -151,6 +140,26 @@
             this.comboBox1.Size = new System.Drawing.Size(823, 33);
             this.comboBox1.TabIndex = 0;
             this.comboBox1.TextChanged += new System.EventHandler(this.comboBox1_TextChanged);
+            // 
+            // Operario
+            // 
+            this.Operario.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Operario.HeaderText = "Operario";
+            this.Operario.Name = "Operario";
+            // 
+            // Setor
+            // 
+            this.Setor.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Setor.HeaderText = "Setor";
+            this.Setor.Name = "Setor";
+            this.Setor.Width = 57;
+            // 
+            // CandidatoAtivo
+            // 
+            this.CandidatoAtivo.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.CandidatoAtivo.HeaderText = "Candidato Ativo";
+            this.CandidatoAtivo.Name = "CandidatoAtivo";
+            this.CandidatoAtivo.Width = 79;
             // 
             // CategoriaCandidatosDialog
             // 
@@ -179,12 +188,13 @@
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Operario;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn CandidatoAtivo;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Operario;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Setor;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn CandidatoAtivo;
     }
 }

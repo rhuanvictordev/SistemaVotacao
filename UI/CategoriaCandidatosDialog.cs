@@ -16,8 +16,9 @@ namespace SistemaVotacao.UI
     {
 
         private const int COLUMN_OPERARIO = 0;
-        private const int COLUMN_ATIVO = 1;
-        private const int COLUMN_COUNT = 2;
+        private const int COLUMN_SETOR = 1;
+        private const int COLUMN_ATIVO = 2;
+        private const int COLUMN_COUNT = 3;
         private bool funcaoCheckAll = true;
 
         public CategoriaCandidatosDialog()
@@ -43,9 +44,15 @@ namespace SistemaVotacao.UI
             {
                 object[] row = new object[COLUMN_COUNT];
                 if (o.LoadMatricula(Connection, cc.Matricula))
+                {
                     row[COLUMN_OPERARIO] = cc.Matricula + " - " + o.Nome;
+                    row[COLUMN_SETOR] = o.Setor;
+                }
                 else
+                {
                     row[COLUMN_OPERARIO] = cc.Matricula;
+                    row[COLUMN_SETOR] = "Setor nao encontrado";
+                }
                 row[COLUMN_ATIVO] = cc.Ativo == 'S' ? true : false;
                 dataGridView1.Rows.Add(row);
             }
