@@ -126,23 +126,11 @@ namespace SistemaVotacao
 
         private void MenuDialog_DoubleClick(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
+            if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
             {
-                if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
+                if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
                 {
-                    if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
-                    {
-                        if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
-                        {
-                            if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
-                            {
-                                if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
-                                {
-                                    panel1.Visible = true;
-                                }
-                            }
-                        }
-                    }
+                    panel1.Visible = true;
                 }
             }
         }
