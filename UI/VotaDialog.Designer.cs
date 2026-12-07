@@ -37,7 +37,7 @@
             // lblNome
             // 
             this.lblNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNome.Location = new System.Drawing.Point(12, 25);
+            this.lblNome.Location = new System.Drawing.Point(11, 9);
             this.lblNome.Name = "lblNome";
             this.lblNome.Size = new System.Drawing.Size(984, 31);
             this.lblNome.TabIndex = 0;
@@ -45,10 +45,10 @@
             // 
             // lblDescricao
             // 
-            this.lblDescricao.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDescricao.Location = new System.Drawing.Point(12, 70);
+            this.lblDescricao.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDescricao.Location = new System.Drawing.Point(12, 40);
             this.lblDescricao.Name = "lblDescricao";
-            this.lblDescricao.Size = new System.Drawing.Size(984, 46);
+            this.lblDescricao.Size = new System.Drawing.Size(983, 88);
             this.lblDescricao.TabIndex = 16;
             this.lblDescricao.Text = "DESCRICAO CATEGORIA";
             this.lblDescricao.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -59,20 +59,20 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flow1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.flow1.Location = new System.Drawing.Point(17, 227);
+            this.flow1.Location = new System.Drawing.Point(17, 205);
             this.flow1.Name = "flow1";
-            this.flow1.Size = new System.Drawing.Size(979, 490);
+            this.flow1.Size = new System.Drawing.Size(979, 512);
             this.flow1.TabIndex = 18;
             this.flow1.Paint += new System.Windows.Forms.PaintEventHandler(this.flow1_Paint);
             // 
             // label1
             // 
-            this.label1.BackColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.label1.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(397, 161);
+            this.label1.Location = new System.Drawing.Point(785, 168);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(216, 50);
+            this.label1.Size = new System.Drawing.Size(210, 34);
             this.label1.TabIndex = 19;
             this.label1.Text = "ÚLTIMO VOTO";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

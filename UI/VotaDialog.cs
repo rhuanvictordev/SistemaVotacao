@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,6 +24,11 @@ namespace SistemaVotacao.UI
             this.CategoriaVotando = cat;
             this.MatriculaVotadora = mat;
             label1.Visible = ultimo;
+
+            lblDescricao.AutoSize = false;
+            lblDescricao.Width = this.ClientSize.Width - 40;
+            lblDescricao.Height = 100;
+            lblDescricao.Location = new Point(20, lblDescricao.Location.Y);
         }
 
         private void LoadData()
@@ -49,23 +56,25 @@ namespace SistemaVotacao.UI
                     Label lblSetor = new Label()
                     {
                         Text = setorAtual,
-                        Font = new Font("Arial", 16, FontStyle.Bold),
+                        Font = new Font("Calibri", 10, FontStyle.Bold),
                         AutoSize = false,
                         Width = flow1.ClientSize.Width,
-                        Height = 40,
+                        Height = 20,
                         TextAlign = ContentAlignment.MiddleLeft,
-                        Margin = new Padding(0, 15, 0, 5)
+                        Margin = new Padding(2, 6, 2, 6)
                     };
+                    lblSetor.BackColor = Color.Gray;
+                    lblSetor.ForeColor = Color.White;
 
                     flow1.Controls.Add(lblSetor);
                 }
 
                 Button btn = new Button()
                 {
-                    Size = new Size(200, 100),
-                    Font = new Font("Arial", 14),
+                    Size = new Size(150, 70),
+                    Font = new Font("Calibri", 10, FontStyle.Bold),
                     Tag = c.Matricula,
-                    Text = c.Setor + " - " + c.Matricula + " - " + c.Nome
+                    Text = c.Nome
                 };
 
                 btn.Click += (sender, e) =>
@@ -81,7 +90,17 @@ namespace SistemaVotacao.UI
                     };
 
                     voto.Save(Connection);
+                    try
+                    {
+                        string path = Path.Combine(AppContext.BaseDirectory, "som.wav");
+                        SoundPlayer player = new SoundPlayer(path);
+                        player.Play();
+                    }
+                    catch { }
+                    
                     this.Close();
+
+
                 };
 
                 flow1.Controls.Add(btn);

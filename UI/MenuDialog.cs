@@ -7,7 +7,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -52,12 +54,20 @@ namespace SistemaVotacao
                     v.WindowState = FormWindowState.Maximized;
                     v.ShowDialog();
                 }
+                try 
+                {
+                    string path = Path.Combine(AppContext.BaseDirectory, "fim.wav");
+                    SoundPlayer player = new SoundPlayer(path);
+                    player.Play();
+                } catch 
+                { }
             }
+            panel1.Visible = false;
         }
 
         private void MenuDialog_Load(object sender, EventArgs e)
         {
-
+            panel1.Visible = false;
         }
 
         private void MenuDialog_Activated(object sender, EventArgs e)
@@ -99,7 +109,42 @@ namespace SistemaVotacao
 
         private void button8_Click(object sender, EventArgs e)
         {
+            ReportDialog dialog = new ReportDialog();
+            dialog.WindowState = FormWindowState.Maximized;
+            dialog.ShowDialog();
+        }
 
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panel1_DoubleClick(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void MenuDialog_DoubleClick(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
+            {
+                if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
+                {
+                    if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
+                    {
+                        if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
+                        {
+                            if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Yes)
+                            {
+                                if (MessageBox.Show("Mostrar Menu?", "Restrito", MessageBoxButtons.YesNoCancel) == DialogResult.Cancel)
+                                {
+                                    panel1.Visible = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

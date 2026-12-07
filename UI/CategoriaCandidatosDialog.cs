@@ -29,6 +29,7 @@ namespace SistemaVotacao.UI
         {
             comboBox1.Items.Clear();
             var lista = Categoria.Listar(Connection).ToArray();
+            lista = lista.OrderBy(x => x.ID).ToArray();
             comboBox1.Items.AddRange(lista.Select(x => (x.ID+"-"+x.Nome)).ToArray());
         }
 
