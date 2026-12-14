@@ -2,6 +2,7 @@
 using SistemaVotacao.BANCO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -27,6 +28,18 @@ namespace SistemaVotacao
             }
             else 
             {
+                try 
+                {
+                    string path_USERDATA = Path.Combine(AppContext.BaseDirectory, "USERDATA");
+                    if (!Directory.Exists(path_USERDATA))
+                        Directory.CreateDirectory(path_USERDATA);
+                } 
+                catch (Exception ex) 
+                {
+                    MessageBox.Show(ex.Message);
+                    return;
+                }
+
                 Application.Run(new MenuDialog(conn));
             }
         }

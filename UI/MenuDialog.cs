@@ -67,7 +67,7 @@ namespace SistemaVotacao
 
         private void MenuDialog_Load(object sender, EventArgs e)
         {
-            panel1.Visible = false;
+            //panel1.Visible = false;
         }
 
         private void MenuDialog_Activated(object sender, EventArgs e)
