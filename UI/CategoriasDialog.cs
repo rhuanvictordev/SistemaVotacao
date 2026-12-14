@@ -88,8 +88,8 @@ namespace SistemaVotacao.UI
                 using (var command = ModuloConexao.Conectar().CreateCommand())
                 {
                     command.CommandText = "INSERT INTO CATEGORIAS (IDCATEGORIA, NOME, DESCRICAO) VALUES (SEQ_CATEGORIA.NEXTVAL, :NOME, :DESCRICAO)";
-                    command.Parameters.Add("NOME", OracleDbType.Varchar2).Value = textBox1.Text.ToUpper().Trim();
-                    command.Parameters.Add("DESCRICAO", OracleDbType.Varchar2).Value = textBox2.Text.ToUpper().Trim();
+                    command.Parameters.Add("NOME", OracleDbType.Varchar2).Value = textBox1.Text.Trim();
+                    command.Parameters.Add("DESCRICAO", OracleDbType.Varchar2).Value = textBox2.Text.Trim();
                     if (!(command.ExecuteNonQuery() > 0))
                     {
                         MessageBox.Show("Erro ao inserir categoria");

@@ -17,6 +17,7 @@ namespace SistemaVotacao.MODELS
         public string Setor { get; set; }
         public string CodigoVoto { get; set; }
         public string ImagemPath { get; set; }
+        public string First3_CPF { get; set; }
 
 
         public bool Save(OracleConnection conn)
@@ -28,12 +29,12 @@ namespace SistemaVotacao.MODELS
                     command.BindByName = true;
                     if (this.Id > 0)
                     {
-                        command.CommandText = @"UPDATE OPERARIOS SET MATRICULA = :MAT, NOME = :NOME, SETOR = :SETOR, CODIGO_VOTO = :CODIGO_VOTO, IMAGEM = :IMAGEM WHERE IDOPERARIO = :IDOP";
+                        command.CommandText = @"UPDATE OPERARIOS SET MATRICULA = :MAT, NOME = :NOME, SETOR = :SETOR, CODIGO_VOTO = :CODIGO_VOTO, IMAGEM = :IMAGEM, FIRST3_CPF = :CPF WHERE IDOPERARIO = :IDOP";
                         command.Parameters.Add("IDOP", OracleDbType.Int32).Value = this.Id;
                     }
                     else
                     {
-                        command.CommandText = @"INSERT INTO OPERARIOS (IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM) VALUES (SEQ_OPERARIO.NEXTVAL, :MAT, :NOME, :SETOR, :CODIGO_VOTO, :IMAGEM)";
+                        command.CommandText = @"INSERT INTO OPERARIOS (IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM, FIRST3_CPF) VALUES (SEQ_OPERARIO.NEXTVAL, :MAT, :NOME, :SETOR, :CODIGO_VOTO, :IMAGEM, :CPF)";
                     }
 
                     command.Parameters.Add("MAT", OracleDbType.Varchar2).Value = this.Matricula;
@@ -41,13 +42,35 @@ namespace SistemaVotacao.MODELS
                     command.Parameters.Add("SETOR", OracleDbType.Varchar2).Value = this.Setor;
                     command.Parameters.Add("CODIGO_VOTO", OracleDbType.Varchar2).Value = this.CodigoVoto;
                     command.Parameters.Add("IMAGEM", OracleDbType.Varchar2).Value = this.ImagemPath;
+                    command.Parameters.Add("CPF", OracleDbType.Varchar2).Value = this.First3_CPF;
 
                     return command.ExecuteNonQuery() > 0;
                 }
             }
             catch (OracleException ex)
             {
-                MessageBox.Show(ex.Message, "Erro Oracle");
+                switch (ex.Number)
+                {
+                    case 1:
+                        MessageBox.Show("Já existe um operador com esses dados.", "Erro ao salvar operador");
+                        break;
+
+                    case 2290:
+                    case 2291:
+                    case 2292:
+                    case 1400:
+                        MessageBox.Show(ex.Message, "Erro ao salvar operador");
+                        break;
+
+                    default:
+                        MessageBox.Show(ex.Message, "Erro ao salvar operador");
+                        break;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Erro");
                 return false;
             }
         }
@@ -77,7 +100,7 @@ namespace SistemaVotacao.MODELS
                 using (var command = conn.CreateCommand())
                 {
                     command.CommandText = @"
-                SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM
+                SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM, FIRST3_CPF 
                 FROM OPERARIOS
                 WHERE IDOPERARIO = :ID";
 
@@ -94,6 +117,7 @@ namespace SistemaVotacao.MODELS
                         this.Setor = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
                         this.CodigoVoto = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);
                         this.ImagemPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5);
+                        this.First3_CPF = reader.IsDBNull(6) ? string.Empty : reader.GetString(6);
 
                         return true;
                     }
@@ -112,18 +136,19 @@ namespace SistemaVotacao.MODELS
             {
                 using (var command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM FROM OPERARIOS WHERE MATRICULA = :MAT";
+                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM, FIRST3_CPF FROM OPERARIOS WHERE MATRICULA = :MAT";
                     command.Parameters.Add("MAT", OracleDbType.Varchar2).Value = mat;
                     using (var reader = command.ExecuteReader())
                     {
                         if (reader.Read())
                         {
-                            this.Id = reader.GetInt32(0);
-                            this.Matricula = reader.GetString(1);
-                            this.Nome = reader.GetString(2);
-                            this.Setor = reader.GetString(3);
-                            this.CodigoVoto = reader.GetString(4);
-                            this.ImagemPath = reader.GetString(5);
+                            this.Id = reader.IsDBNull(0) ? 0 : reader.GetInt32(0);
+                            this.Matricula = reader.IsDBNull(1) ? string.Empty : reader.GetString(1);
+                            this.Nome = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+                            this.Setor = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
+                            this.CodigoVoto = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);
+                            this.ImagemPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5);
+                            this.First3_CPF = reader.IsDBNull(6) ? string.Empty : reader.GetString(6);
                             return true;
                         }
                     }
@@ -143,18 +168,19 @@ namespace SistemaVotacao.MODELS
             {
                 using (var command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM FROM OPERARIOS WHERE CODIGO_VOTO = :COD";
+                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM, FIRST3_CPF FROM OPERARIOS WHERE CODIGO_VOTO = :COD";
                     command.Parameters.Add("COD", OracleDbType.Varchar2).Value = cod;
                     using (var reader = command.ExecuteReader())
                     {
                         if (reader.Read())
                         {
-                            this.Id = reader.GetInt32(0);
-                            this.Matricula = reader.GetString(1);
-                            this.Nome = reader.GetString(2);
-                            this.Setor = reader.GetString(3);
-                            this.CodigoVoto = reader.GetString(4);
-                            this.ImagemPath = reader.GetString(5);
+                            this.Id = reader.IsDBNull(0) ? 0 : reader.GetInt32(0);
+                            this.Matricula = reader.IsDBNull(1) ? string.Empty : reader.GetString(1);
+                            this.Nome = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+                            this.Setor = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
+                            this.CodigoVoto = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);
+                            this.ImagemPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5);
+                            this.First3_CPF = reader.IsDBNull(6) ? string.Empty : reader.GetString(6);
                             return true;
                         }
                     }
@@ -175,7 +201,7 @@ namespace SistemaVotacao.MODELS
             {
                 using (var command = conn.CreateCommand())
                 {
-                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM FROM OPERARIOS";
+                    command.CommandText = "SELECT IDOPERARIO, MATRICULA, NOME, SETOR, CODIGO_VOTO, IMAGEM, FIRST3_CPF FROM OPERARIOS";
                     using (var reader = command.ExecuteReader())
                     {
                         while (reader.Read())
@@ -187,7 +213,8 @@ namespace SistemaVotacao.MODELS
                                 Nome = reader.IsDBNull(2) ? string.Empty : reader.GetString(2),
                                 Setor = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
                                 CodigoVoto = reader.IsDBNull(4) ? string.Empty : reader.GetString(4),
-                                ImagemPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5)
+                                ImagemPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5),
+                                First3_CPF = reader.IsDBNull(6) ? string.Empty : reader.GetString(6)
                             });
                         }
                     }

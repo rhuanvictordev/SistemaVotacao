@@ -143,6 +143,8 @@ namespace SistemaVotacao.UI
         private void AddNumber(string n)
         {
             opSelecionado = null;
+            pictureBox1.Image = null;
+
             if (lblCodigo.Text.Length > 5)
                 lblCodigo.Text = String.Empty;
             lblCodigo.Text = (lblCodigo.Text) + n;
@@ -239,6 +241,8 @@ namespace SistemaVotacao.UI
 
             lblNomeCandidato.Text = String.Empty;
             lblSetorCandidato.Text = String.Empty;
+
+            opSelecionado = null;
             pictureBox1.Image = null;
         }
 

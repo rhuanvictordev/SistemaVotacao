@@ -22,10 +22,11 @@ namespace SistemaVotacao.UI
         private const int COLUMN_ID = 0;
         private const int COLUMN_SETOR = 1;
         private const int COLUMN_MATRICULA = 2;
-        private const int COLUMN_NR_CANDIDATO = 3;
-        private const int COLUMN_NOME = 4;
-        private const int COLUMN_EXCLUIR = 5;
-        private const int COLUMN_COUNT = 6;
+        private const int COLUMN_CPF = 3;
+        private const int COLUMN_NR_CANDIDATO = 4;
+        private const int COLUMN_NOME = 5;
+        private const int COLUMN_EXCLUIR = 6;
+        private const int COLUMN_COUNT = 7;
 
         private bool editandoOperario = false;
         private int IdOperarioEditando = -1;
@@ -56,6 +57,7 @@ namespace SistemaVotacao.UI
                 uxNome.Text = String.Empty;
                 uxCodVoto.Text = String.Empty;
                 uxSetor.Text = String.Empty;
+                uxCPF.Text = String.Empty;
                 btnAdd.Text = "Adicionar";
                 pictureBox1.Image = null;
                 editandoOperario = false;
@@ -74,6 +76,7 @@ namespace SistemaVotacao.UI
                 row[COLUMN_ID] = item.Id;
                 row[COLUMN_SETOR] = item.Setor;
                 row[COLUMN_MATRICULA] = item.Matricula;
+                row[COLUMN_CPF] = item.First3_CPF;
                 row[COLUMN_NR_CANDIDATO] = item.CodigoVoto;
                 row[COLUMN_NOME] = item.Nome;
                 row[COLUMN_EXCLUIR] = "Excluir";
@@ -85,7 +88,7 @@ namespace SistemaVotacao.UI
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (uxNome.Text.Length < 1 || uxSetor.Text.Length < 1 || uxMatricula.Text.Length < 1 || uxCodVoto.Text.Length < 1 || pictureBox1.Image == null)
+            if (uxNome.Text.Trim().Length < 1 || uxSetor.Text.Trim().Length < 1 || uxMatricula.Text.Trim().Length < 1 || uxCodVoto.Text.Trim().Length < 1 || pictureBox1.Image == null || uxCPF.Text.Trim().Length < 3)
             {
                 MessageBox.Show("Preencha todos os campos e selecione uma imagem!");
                 return;
@@ -104,7 +107,8 @@ namespace SistemaVotacao.UI
                     Nome = uxNome.Text.Trim(),
                     CodigoVoto = uxCodVoto.Text.Trim(),
                     Setor = uxSetor.Text.Trim(),
-                    ImagemPath = imgPath
+                    ImagemPath = imgPath,
+                    First3_CPF = uxCPF.Text.Trim(),
                 };
 
                 if (o.Save(Connection))
@@ -141,6 +145,8 @@ namespace SistemaVotacao.UI
                     {
                         MessageBox.Show("Operário removido com sucesso!", "Informação");
                         DataShow();
+                        Editando(false);
+                        tbl.Rows.Clear();
                     }
                 }
             }
@@ -189,6 +195,7 @@ namespace SistemaVotacao.UI
                 uxNome.Text = o.Nome;
                 uxSetor.Text = o.Setor;
                 uxCodVoto.Text = o.CodigoVoto;
+                uxCPF.Text = o.First3_CPF;
                 Editando(true, o.Id);
 
                 try
@@ -209,6 +216,18 @@ namespace SistemaVotacao.UI
                     pictureBox1.Image = null;
                 }
             }
+        }
+
+        private void OperariosDialog_Click(object sender, EventArgs e)
+        {
+            uxSetor.Text = String.Empty;
+            uxNome.Text = String.Empty;
+            uxCPF.Text = String.Empty;
+            uxMatricula.Text= String.Empty;
+            uxCodVoto.Text= String.Empty;
+            tbl.ClearSelection();
+            pictureBox1.Image = null;
+            Editando(false);
         }
     }
 }

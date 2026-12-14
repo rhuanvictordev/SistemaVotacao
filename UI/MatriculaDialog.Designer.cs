@@ -34,18 +34,18 @@
             this.button4 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
             this.button6 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
+            this.uxApaga = new System.Windows.Forms.Button();
+            this.uxConfirma = new System.Windows.Forms.Button();
             this.button9 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
             this.button11 = new System.Windows.Forms.Button();
             this.button12 = new System.Windows.Forms.Button();
-            this.lblMatricula = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
+            this.uxDigitos = new System.Windows.Forms.Label();
+            this.lblMsg = new System.Windows.Forms.Label();
             this.btnAvancar = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.tecladoNumerico = new System.Windows.Forms.Panel();
             this.button13 = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
+            this.tecladoNumerico.SuspendLayout();
             this.SuspendLayout();
             // 
             // button1
@@ -114,31 +114,31 @@
             this.button6.UseVisualStyleBackColor = true;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
-            // button7
+            // uxApaga
             // 
-            this.button7.BackColor = System.Drawing.Color.Maroon;
-            this.button7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button7.ForeColor = System.Drawing.SystemColors.Control;
-            this.button7.Location = new System.Drawing.Point(11, 246);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(117, 70);
-            this.button7.TabIndex = 11;
-            this.button7.Text = "APAGA";
-            this.button7.UseVisualStyleBackColor = false;
-            this.button7.Click += new System.EventHandler(this.button7_Click);
+            this.uxApaga.BackColor = System.Drawing.Color.Maroon;
+            this.uxApaga.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.uxApaga.ForeColor = System.Drawing.SystemColors.Control;
+            this.uxApaga.Location = new System.Drawing.Point(11, 246);
+            this.uxApaga.Name = "uxApaga";
+            this.uxApaga.Size = new System.Drawing.Size(117, 70);
+            this.uxApaga.TabIndex = 11;
+            this.uxApaga.Text = "APAGA";
+            this.uxApaga.UseVisualStyleBackColor = false;
+            this.uxApaga.Click += new System.EventHandler(this.button7_Click);
             // 
-            // button8
+            // uxConfirma
             // 
-            this.button8.BackColor = System.Drawing.Color.DarkGreen;
-            this.button8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button8.ForeColor = System.Drawing.SystemColors.Control;
-            this.button8.Location = new System.Drawing.Point(253, 246);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(121, 70);
-            this.button8.TabIndex = 10;
-            this.button8.Text = "CONFIRMA";
-            this.button8.UseVisualStyleBackColor = false;
-            this.button8.Click += new System.EventHandler(this.button8_Click);
+            this.uxConfirma.BackColor = System.Drawing.Color.DarkGreen;
+            this.uxConfirma.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.uxConfirma.ForeColor = System.Drawing.SystemColors.Control;
+            this.uxConfirma.Location = new System.Drawing.Point(253, 246);
+            this.uxConfirma.Name = "uxConfirma";
+            this.uxConfirma.Size = new System.Drawing.Size(121, 70);
+            this.uxConfirma.TabIndex = 10;
+            this.uxConfirma.Text = "CONFIRMA";
+            this.uxConfirma.UseVisualStyleBackColor = false;
+            this.uxConfirma.Click += new System.EventHandler(this.button8_Click);
             // 
             // button9
             // 
@@ -184,33 +184,34 @@
             this.button12.UseVisualStyleBackColor = true;
             this.button12.Click += new System.EventHandler(this.button12_Click);
             // 
-            // lblMatricula
+            // uxDigitos
             // 
-            this.lblMatricula.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.lblMatricula.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMatricula.Location = new System.Drawing.Point(406, 166);
-            this.lblMatricula.Name = "lblMatricula";
-            this.lblMatricula.Size = new System.Drawing.Size(189, 45);
-            this.lblMatricula.TabIndex = 12;
-            this.lblMatricula.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMatricula.Click += new System.EventHandler(this.lblMatricula_Click);
+            this.uxDigitos.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.uxDigitos.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.uxDigitos.Location = new System.Drawing.Point(418, 190);
+            this.uxDigitos.Name = "uxDigitos";
+            this.uxDigitos.Size = new System.Drawing.Size(189, 45);
+            this.uxDigitos.TabIndex = 12;
+            this.uxDigitos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.uxDigitos.Click += new System.EventHandler(this.lblMatricula_Click);
             // 
-            // label1
+            // lblMsg
             // 
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 50);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(984, 67);
-            this.label1.TabIndex = 13;
-            this.label1.Text = "Informe sua matrícula";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblMsg.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMsg.Location = new System.Drawing.Point(12, 9);
+            this.lblMsg.Name = "lblMsg";
+            this.lblMsg.Size = new System.Drawing.Size(984, 145);
+            this.lblMsg.TabIndex = 13;
+            this.lblMsg.Text = "Informe sua matrícula";
+            this.lblMsg.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btnAvancar
             // 
+            this.btnAvancar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAvancar.BackColor = System.Drawing.Color.DarkGreen;
             this.btnAvancar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAvancar.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAvancar.Location = new System.Drawing.Point(759, 509);
+            this.btnAvancar.Location = new System.Drawing.Point(775, 592);
             this.btnAvancar.Name = "btnAvancar";
             this.btnAvancar.Size = new System.Drawing.Size(221, 125);
             this.btnAvancar.TabIndex = 14;
@@ -219,36 +220,37 @@
             this.btnAvancar.Visible = false;
             this.btnAvancar.Click += new System.EventHandler(this.btnAvancar_Click);
             // 
-            // panel1
+            // tecladoNumerico
             // 
-            this.panel1.Controls.Add(this.button8);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.button2);
-            this.panel1.Controls.Add(this.button3);
-            this.panel1.Controls.Add(this.button7);
-            this.panel1.Controls.Add(this.button6);
-            this.panel1.Controls.Add(this.button5);
-            this.panel1.Controls.Add(this.button9);
-            this.panel1.Controls.Add(this.button4);
-            this.panel1.Controls.Add(this.button10);
-            this.panel1.Controls.Add(this.button12);
-            this.panel1.Controls.Add(this.button11);
-            this.panel1.Location = new System.Drawing.Point(313, 249);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(388, 331);
-            this.panel1.TabIndex = 15;
+            this.tecladoNumerico.Controls.Add(this.uxConfirma);
+            this.tecladoNumerico.Controls.Add(this.button1);
+            this.tecladoNumerico.Controls.Add(this.button2);
+            this.tecladoNumerico.Controls.Add(this.button3);
+            this.tecladoNumerico.Controls.Add(this.uxApaga);
+            this.tecladoNumerico.Controls.Add(this.button6);
+            this.tecladoNumerico.Controls.Add(this.button5);
+            this.tecladoNumerico.Controls.Add(this.button9);
+            this.tecladoNumerico.Controls.Add(this.button4);
+            this.tecladoNumerico.Controls.Add(this.button10);
+            this.tecladoNumerico.Controls.Add(this.button12);
+            this.tecladoNumerico.Controls.Add(this.button11);
+            this.tecladoNumerico.Location = new System.Drawing.Point(313, 249);
+            this.tecladoNumerico.Name = "tecladoNumerico";
+            this.tecladoNumerico.Size = new System.Drawing.Size(388, 331);
+            this.tecladoNumerico.TabIndex = 15;
             // 
             // button13
             // 
+            this.button13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button13.BackColor = System.Drawing.SystemColors.Control;
             this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button13.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.button13.Location = new System.Drawing.Point(18, 509);
+            this.button13.Location = new System.Drawing.Point(12, 592);
             this.button13.Name = "button13";
             this.button13.Size = new System.Drawing.Size(221, 125);
             this.button13.TabIndex = 16;
-            this.button13.Text = "SAIR";
+            this.button13.Text = "VOLTAR";
             this.button13.UseVisualStyleBackColor = false;
             this.button13.Click += new System.EventHandler(this.button13_Click);
             // 
@@ -258,13 +260,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1008, 729);
             this.Controls.Add(this.button13);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.tecladoNumerico);
             this.Controls.Add(this.btnAvancar);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.lblMatricula);
+            this.Controls.Add(this.lblMsg);
+            this.Controls.Add(this.uxDigitos);
             this.Name = "MatriculaDialog";
             this.Text = "Votação";
-            this.panel1.ResumeLayout(false);
+            this.tecladoNumerico.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -277,16 +279,16 @@
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button8;
+        private System.Windows.Forms.Button uxApaga;
+        private System.Windows.Forms.Button uxConfirma;
         private System.Windows.Forms.Button button9;
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.Label lblMatricula;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label uxDigitos;
+        private System.Windows.Forms.Label lblMsg;
         private System.Windows.Forms.Button btnAvancar;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel tecladoNumerico;
         private System.Windows.Forms.Button button13;
     }
 }

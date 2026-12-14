@@ -1,5 +1,6 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using SistemaVotacao.BANCO;
+using SistemaVotacao.MODELS;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +17,8 @@ namespace SistemaVotacao.UI
     {
 
         private bool _logado = false;
+        private Operario votador = null;
+
         public MenuDialog menu { get; set; }
 
         public MatriculaDialog(MenuDialog menu)
@@ -31,16 +34,19 @@ namespace SistemaVotacao.UI
 
         private void AddNumber(string n)
         {
-            if (lblMatricula.Text.Length > 5)
-                lblMatricula.Text = String.Empty;
-            lblMatricula.Text = (lblMatricula.Text) + n;
+            if (uxDigitos.Text.Length > 5)
+                uxDigitos.Text = String.Empty;
+            uxDigitos.Text = (uxDigitos.Text) + n;
 
             btnAvancar.Visible = false;
             _logado = false;
 
-            label1.ForeColor = Color.Black;
-            label1.BackColor = Label.DefaultBackColor;
-            label1.Text = "Informe sua matrícula";
+            if (votador == null)
+            {
+                lblMsg.ForeColor = Color.Black;
+                lblMsg.BackColor = Label.DefaultBackColor;
+                lblMsg.Text = "Informe sua matrícula";
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -90,52 +96,66 @@ namespace SistemaVotacao.UI
 
         private void button8_Click(object sender, EventArgs e)
         {
-            _logado = false;
-            btnAvancar.Visible = false;
-
-            string mat = lblMatricula.Text;
-            using (var command = ModuloConexao.Conectar().CreateCommand())
+            if (votador == null)
             {
-                command.CommandText = "SELECT NOME FROM OPERARIOS WHERE MATRICULA = :matricula";
-                command.Parameters.Add("matricula", OracleDbType.Varchar2).Value = mat;
-                using (var reader = command.ExecuteReader())
+                _logado = false;
+                btnAvancar.Visible = false;
+                string mat = uxDigitos.Text;
+                Operario o = new Operario();
+                if (o.LoadMatricula(Connection, mat))
                 {
-                    if (reader.Read())
-                    {
-                        label1.Text = reader[0].ToString();
-                        _logado = true;
-                        panel1.Visible = false;
-                        btnAvancar.Visible = true;
-                    }
-                    else
-                    {
-                        label1.Text = "Matrícula não encontrada";
-                        label1.ForeColor = Color.White;
-                        label1.BackColor = Color.Red;
-                    }
+                    votador = o;
+                    lblMsg.Text = "Olá, " + o.Nome + "!";
+                    _logado = true;
+                    uxDigitos.Text = String.Empty;
+                    lblMsg.Text += Environment.NewLine + Environment.NewLine + "Informe os 3 primeiros dígitos do seu CPF:";
+                }
+                else
+                {
+                    lblMsg.Text = "Matrícula não encontrada";
+                    lblMsg.ForeColor = Color.White;
+                    lblMsg.BackColor = Color.Red;
+                    votador = null;
+                }
+            }
+            else {
+                if (uxDigitos.Text == votador.First3_CPF)
+                {
+                    tecladoNumerico.Visible = false;
+                    btnAvancar.Visible = true;
+                }
+                else 
+                {
+                    votador = null;
+                    lblMsg.Text = "CPF INVÁLIDO";
+                    lblMsg.ForeColor = Color.White;
+                    lblMsg.BackColor = Color.Red;
                 }
             }
         }
 
         private void button7_Click(object sender, EventArgs e)
         {
-            if (lblMatricula.Text.Length > 0)
-                lblMatricula.Text = lblMatricula.Text.Substring(0, lblMatricula.Text.Length - 1);
+            if (uxDigitos.Text.Length > 0)
+                uxDigitos.Text = uxDigitos.Text.Substring(0, uxDigitos.Text.Length - 1);
 
-            _logado = false;
-            btnAvancar.Visible = false;
-            label1.ForeColor = Color.Black;
-            label1.BackColor = Label.DefaultBackColor;
-            label1.Text = String.Empty;
-            label1.Text = "Informe sua matrícula";
+            if (votador == null)
+            {
+                _logado = false;
+                btnAvancar.Visible = false;
+                lblMsg.ForeColor = Color.Black;
+                lblMsg.BackColor = Label.DefaultBackColor;
+                lblMsg.Text = String.Empty;
+                lblMsg.Text = "Informe sua matrícula";
+            }
         }
 
         private void btnAvancar_Click(object sender, EventArgs e)
         {
-            if (_logado) 
+            if (votador != null) 
             {
-                this.menu.MatriculaVotando = lblMatricula.Text;
-                this.menu.Nome = label1.Text;
+                this.menu.MatriculaVotando = votador.Matricula;
+                this.menu.Nome = votador.Nome;
                 this.DialogResult = DialogResult.Yes;
                 this.Close();
             }

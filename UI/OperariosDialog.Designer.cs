@@ -29,6 +29,13 @@
         private void InitializeComponent()
         {
             this.tbl = new System.Windows.Forms.DataGridView();
+            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Setor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Matricula = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this._3dgtsCPF = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CodigoVoto = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Nome = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Excluir = new System.Windows.Forms.DataGridViewButtonColumn();
             this.uxMatricula = new System.Windows.Forms.TextBox();
             this.uxNome = new System.Windows.Forms.TextBox();
             this.uxSetor = new System.Windows.Forms.TextBox();
@@ -41,12 +48,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.uxCodVoto = new System.Windows.Forms.TextBox();
             this.btnSelecionaImagem = new System.Windows.Forms.Button();
-            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Setor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Matricula = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CodigoVoto = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Nome = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Excluir = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.uxCPF = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.tbl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -63,6 +66,7 @@
             this.ID,
             this.Setor,
             this.Matricula,
+            this._3dgtsCPF,
             this.CodigoVoto,
             this.Nome,
             this.Excluir});
@@ -70,17 +74,65 @@
             this.tbl.Name = "tbl";
             this.tbl.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.tbl.Size = new System.Drawing.Size(750, 313);
-            this.tbl.TabIndex = 0;
+            this.tbl.TabIndex = 11;
             this.tbl.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.tbl_CellClick);
             this.tbl.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.tbl_CellContentClick);
+            // 
+            // ID
+            // 
+            this.ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.ID.HeaderText = "ID";
+            this.ID.Name = "ID";
+            this.ID.Width = 43;
+            // 
+            // Setor
+            // 
+            this.Setor.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Setor.HeaderText = "Setor";
+            this.Setor.Name = "Setor";
+            this.Setor.Width = 57;
+            // 
+            // Matricula
+            // 
+            this.Matricula.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Matricula.HeaderText = "Matricula";
+            this.Matricula.Name = "Matricula";
+            this.Matricula.Width = 75;
+            // 
+            // _3dgtsCPF
+            // 
+            this._3dgtsCPF.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this._3dgtsCPF.HeaderText = "3 dgt CPF";
+            this._3dgtsCPF.Name = "_3dgtsCPF";
+            this._3dgtsCPF.Width = 79;
+            // 
+            // CodigoVoto
+            // 
+            this.CodigoVoto.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.CodigoVoto.HeaderText = "nº Candidato";
+            this.CodigoVoto.Name = "CodigoVoto";
+            this.CodigoVoto.Width = 93;
+            // 
+            // Nome
+            // 
+            this.Nome.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Nome.HeaderText = "Nome";
+            this.Nome.Name = "Nome";
+            // 
+            // Excluir
+            // 
+            this.Excluir.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Excluir.HeaderText = "Excluir";
+            this.Excluir.Name = "Excluir";
+            this.Excluir.Width = 44;
             // 
             // uxMatricula
             // 
             this.uxMatricula.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.uxMatricula.Location = new System.Drawing.Point(68, 12);
             this.uxMatricula.Name = "uxMatricula";
-            this.uxMatricula.Size = new System.Drawing.Size(173, 22);
-            this.uxMatricula.TabIndex = 1;
+            this.uxMatricula.Size = new System.Drawing.Size(182, 22);
+            this.uxMatricula.TabIndex = 0;
             // 
             // uxNome
             // 
@@ -88,15 +140,15 @@
             this.uxNome.Location = new System.Drawing.Point(55, 69);
             this.uxNome.Name = "uxNome";
             this.uxNome.Size = new System.Drawing.Size(364, 22);
-            this.uxNome.TabIndex = 2;
+            this.uxNome.TabIndex = 3;
             // 
             // uxSetor
             // 
             this.uxSetor.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.uxSetor.Location = new System.Drawing.Point(55, 97);
             this.uxSetor.Name = "uxSetor";
-            this.uxSetor.Size = new System.Drawing.Size(339, 22);
-            this.uxSetor.TabIndex = 3;
+            this.uxSetor.Size = new System.Drawing.Size(364, 22);
+            this.uxSetor.TabIndex = 4;
             // 
             // btnAdd
             // 
@@ -104,7 +156,7 @@
             this.btnAdd.Location = new System.Drawing.Point(20, 136);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(98, 26);
-            this.btnAdd.TabIndex = 4;
+            this.btnAdd.TabIndex = 6;
             this.btnAdd.Text = "Adicionar";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
@@ -142,7 +194,7 @@
             this.btnSair.Location = new System.Drawing.Point(124, 136);
             this.btnSair.Name = "btnSair";
             this.btnSair.Size = new System.Drawing.Size(76, 26);
-            this.btnSair.TabIndex = 8;
+            this.btnSair.TabIndex = 7;
             this.btnSair.Text = "SAIR";
             this.btnSair.UseVisualStyleBackColor = true;
             this.btnSair.Click += new System.EventHandler(this.button1_Click);
@@ -171,66 +223,44 @@
             this.uxCodVoto.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.uxCodVoto.Location = new System.Drawing.Point(86, 41);
             this.uxCodVoto.Name = "uxCodVoto";
-            this.uxCodVoto.Size = new System.Drawing.Size(155, 22);
-            this.uxCodVoto.TabIndex = 10;
+            this.uxCodVoto.Size = new System.Drawing.Size(164, 22);
+            this.uxCodVoto.TabIndex = 1;
             // 
             // btnSelecionaImagem
             // 
             this.btnSelecionaImagem.Location = new System.Drawing.Point(640, 139);
             this.btnSelecionaImagem.Name = "btnSelecionaImagem";
             this.btnSelecionaImagem.Size = new System.Drawing.Size(122, 23);
-            this.btnSelecionaImagem.TabIndex = 12;
+            this.btnSelecionaImagem.TabIndex = 5;
             this.btnSelecionaImagem.Text = "Selecionar Imagem";
             this.btnSelecionaImagem.UseVisualStyleBackColor = true;
             this.btnSelecionaImagem.Click += new System.EventHandler(this.button2_Click);
             // 
-            // ID
+            // uxCPF
             // 
-            this.ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.ID.HeaderText = "ID";
-            this.ID.Name = "ID";
-            this.ID.Width = 43;
+            this.uxCPF.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.uxCPF.Location = new System.Drawing.Point(319, 42);
+            this.uxCPF.Name = "uxCPF";
+            this.uxCPF.Size = new System.Drawing.Size(100, 21);
+            this.uxCPF.TabIndex = 2;
             // 
-            // Setor
+            // label5
             // 
-            this.Setor.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.Setor.HeaderText = "Setor";
-            this.Setor.Name = "Setor";
-            this.Setor.Width = 57;
-            // 
-            // Matricula
-            // 
-            this.Matricula.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.Matricula.HeaderText = "Matricula";
-            this.Matricula.Name = "Matricula";
-            this.Matricula.Width = 75;
-            // 
-            // CodigoVoto
-            // 
-            this.CodigoVoto.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.CodigoVoto.HeaderText = "nº Candidato";
-            this.CodigoVoto.Name = "CodigoVoto";
-            this.CodigoVoto.Width = 93;
-            // 
-            // Nome
-            // 
-            this.Nome.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Nome.HeaderText = "Nome";
-            this.Nome.Name = "Nome";
-            // 
-            // Excluir
-            // 
-            this.Excluir.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.Excluir.HeaderText = "Excluir";
-            this.Excluir.Name = "Excluir";
-            this.Excluir.Width = 44;
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(259, 47);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(54, 13);
+            this.label5.TabIndex = 11;
+            this.label5.Text = "3 dgt CPF";
             // 
             // OperariosDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(774, 496);
+            this.Controls.Add(this.uxCPF);
             this.Controls.Add(this.btnSelecionaImagem);
+            this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.uxCodVoto);
             this.Controls.Add(this.pictureBox1);
@@ -247,6 +277,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Operários e Candidatos";
             this.Load += new System.EventHandler(this.OperariosDialog_Load);
+            this.Click += new System.EventHandler(this.OperariosDialog_Click);
             ((System.ComponentModel.ISupportInitialize)(this.tbl)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -269,9 +300,12 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox uxCodVoto;
         private System.Windows.Forms.Button btnSelecionaImagem;
+        private System.Windows.Forms.TextBox uxCPF;
+        private System.Windows.Forms.Label label5;
         private System.Windows.Forms.DataGridViewTextBoxColumn ID;
         private System.Windows.Forms.DataGridViewTextBoxColumn Setor;
         private System.Windows.Forms.DataGridViewTextBoxColumn Matricula;
+        private System.Windows.Forms.DataGridViewTextBoxColumn _3dgtsCPF;
         private System.Windows.Forms.DataGridViewTextBoxColumn CodigoVoto;
         private System.Windows.Forms.DataGridViewTextBoxColumn Nome;
         private System.Windows.Forms.DataGridViewButtonColumn Excluir;
