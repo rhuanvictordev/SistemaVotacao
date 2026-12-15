@@ -81,21 +81,18 @@ namespace SistemaVotacao
         private void button4_Click(object sender, EventArgs e)
         {
             CategoriasDialog dialog = new CategoriasDialog();
-            dialog.WindowState = FormWindowState.Maximized;
             dialog.ShowDialog();
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
             CategoriaCandidatosDialog dialog = new CategoriaCandidatosDialog();
-            dialog.WindowState = FormWindowState.Maximized;
             dialog.ShowDialog();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            OperariosDialog dialog = new OperariosDialog();
-            dialog.WindowState = FormWindowState.Maximized;
+            EleitoresCandidatosDialog dialog = new EleitoresCandidatosDialog();
             dialog.ShowDialog();
         }
 

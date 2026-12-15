@@ -184,6 +184,7 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dataGridView1);
             this.Name = "CategoriasDialog";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Categorias";
             this.Load += new System.EventHandler(this.CategoriasDialog_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

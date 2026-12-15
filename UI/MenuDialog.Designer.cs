@@ -31,7 +31,6 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
             this.button7 = new System.Windows.Forms.Button();
             this.button8 = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -45,7 +44,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(149, 68);
             this.button2.TabIndex = 1;
-            this.button2.Text = "1 - OPERÁRIOS";
+            this.button2.Text = "Eleitores e Candidatos";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -70,20 +69,9 @@
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(149, 68);
             this.button4.TabIndex = 3;
-            this.button4.Text = "2 - CATEGORIAS";
+            this.button4.Text = "Categorias de Votação";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
-            // 
-            // button6
-            // 
-            this.button6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button6.Location = new System.Drawing.Point(313, 3);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(149, 68);
-            this.button6.TabIndex = 5;
-            this.button6.Text = "3 - CANDIDATOS";
-            this.button6.UseVisualStyleBackColor = true;
-            this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
             // button7
             // 
@@ -119,7 +107,6 @@
             this.panel1.Controls.Add(this.button8);
             this.panel1.Controls.Add(this.button7);
             this.panel1.Controls.Add(this.button4);
-            this.panel1.Controls.Add(this.button6);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(984, 74);
@@ -149,7 +136,6 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Panel panel1;

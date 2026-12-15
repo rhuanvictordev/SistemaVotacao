@@ -102,6 +102,12 @@
     <Compile Include="UI\BaseDialog.Designer.cs">
       <DependentUpon>BaseDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\CadastroCandidatoDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\CadastroCandidatoDialog.Designer.cs">
+      <DependentUpon>CadastroCandidatoDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\CategoriaCandidatosDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -134,17 +140,23 @@
     <Compile Include="UI\MatriculaDialog.Designer.cs">
       <DependentUpon>MatriculaDialog.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\OperariosDialog.cs">
+    <Compile Include="UI\EleitoresCandidatosDialog.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\OperariosDialog.Designer.cs">
-      <DependentUpon>OperariosDialog.cs</DependentUpon>
+    <Compile Include="UI\EleitoresCandidatosDialog.Designer.cs">
+      <DependentUpon>EleitoresCandidatosDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\ReportDialog.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\ReportDialog.Designer.cs">
       <DependentUpon>ReportDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SetoresDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SetoresDialog.Designer.cs">
+      <DependentUpon>SetoresDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\VotaDialog.cs">
       <SubType>Form</SubType>
@@ -154,6 +166,9 @@
     </Compile>
     <EmbeddedResource Include="UI\BaseDialog.resx">
       <DependentUpon>BaseDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\CadastroCandidatoDialog.resx">
+      <DependentUpon>CadastroCandidatoDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\CategoriaCandidatosDialog.resx">
       <DependentUpon>CategoriaCandidatosDialog.cs</DependentUpon>
@@ -167,23 +182,17 @@
     <EmbeddedResource Include="UI\MenuDialog.resx">
       <DependentUpon>MenuDialog.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <EmbeddedResource Include="UI\MatriculaDialog.resx">
       <DependentUpon>MatriculaDialog.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\OperariosDialog.resx">
-      <DependentUpon>OperariosDialog.cs</DependentUpon>
+    <EmbeddedResource Include="UI\EleitoresCandidatosDialog.resx">
+      <DependentUpon>EleitoresCandidatosDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\ReportDialog.resx">
       <DependentUpon>ReportDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SetoresDialog.resx">
+      <DependentUpon>SetoresDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\VotaDialog.resx">
       <DependentUpon>VotaDialog.cs</DependentUpon>
