@@ -15,29 +15,31 @@ namespace SistemaVotacao.UI
     public partial class CategoriaCandidatosDialog : BaseDialog
     {
 
-        private const int COLUMN_OPERARIO = 0;
-        private const int COLUMN_SETOR = 1;
+        private const int COLUMN_NOME = 0;
+        private const int COLUMN_PARTIDO = 1;
         private const int COLUMN_ATIVO = 2;
-        private const int COLUMN_COUNT = 3;
+        private const int COLUMN_REMOVER = 3;
+        private const int COLUMN_COUNT = 4;
+
+        private Categoria categoriaSelecionada {  get; set; }
         private bool funcaoCheckAll = true;
 
-        public CategoriaCandidatosDialog()
+        public CategoriaCandidatosDialog(Categoria cat)
         {
             InitializeComponent();
+            this.categoriaSelecionada = cat;
         }
 
         public void LoadCategorias()
         {
-            comboBox1.Items.Clear();
-            var lista = Categoria.Listar(Connection).ToArray();
-            lista = lista.OrderBy(x => x.ID).ToArray();
-            comboBox1.Items.AddRange(lista.Select(x => (x.ID+"-"+x.Nome)).ToArray());
+            lblCategoria.Text = categoriaSelecionada.Nome;
+            DataShow();
         }
 
         private void DataShow()
         {
             dataGridView1.Rows.Clear();
-            var lista = CategoriaCandidato.Listar(Connection,comboBox1.Text.Split('-')[0].ToString());
+            var lista = CategoriaCandidato.Listar(Connection,categoriaSelecionada.ID.ToString());
             lista = lista.OrderByDescending(x => x.IdCategoria).ToList();
             Operario o = new Operario();
             foreach (var cc in lista) 
@@ -45,15 +47,16 @@ namespace SistemaVotacao.UI
                 object[] row = new object[COLUMN_COUNT];
                 if (o.LoadMatricula(Connection, cc.Matricula))
                 {
-                    row[COLUMN_OPERARIO] = cc.Matricula + " - " + o.Nome;
-                    row[COLUMN_SETOR] = o.Setor;
+                    row[COLUMN_NOME] = cc.Matricula + " - " + o.Nome;
+                    row[COLUMN_PARTIDO] = o.Setor;
                 }
                 else
                 {
-                    row[COLUMN_OPERARIO] = cc.Matricula;
-                    row[COLUMN_SETOR] = "Setor nao encontrado";
+                    row[COLUMN_NOME] = cc.Matricula;
+                    row[COLUMN_PARTIDO] = "Partido não encontrado";
                 }
                 row[COLUMN_ATIVO] = cc.Ativo == 'S' ? true : false;
+                row[COLUMN_REMOVER] = "X";
                 dataGridView1.Rows.Add(row);
             }
         }
@@ -70,13 +73,7 @@ namespace SistemaVotacao.UI
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (comboBox1.Text == String.Empty || comboBox1.Text == "")
-                return;
-
-            string id = comboBox1.Text.Split('-')[0];
-
-
-            CategoriaCandidato.DeleteCandidatos(Connection,id);
+            CategoriaCandidato.DeleteCandidatos(Connection,categoriaSelecionada.ID.ToString());
             
             var operarios = SistemaVotacao.MODELS.Operario.Listar(Connection);
             foreach (var o in operarios) 
@@ -84,7 +81,7 @@ namespace SistemaVotacao.UI
                 CategoriaCandidato cat = new CategoriaCandidato()
                 {
                     Matricula = o.Matricula,
-                    IdCategoria = int.Parse(id),
+                    IdCategoria = int.Parse(categoriaSelecionada.ID.ToString()),
                     Ativo = 'S'
                 };
                 cat.Save(Connection);
@@ -95,12 +92,7 @@ namespace SistemaVotacao.UI
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (comboBox1.Text == String.Empty || comboBox1.Text == "")
-                return;
-
-            string id = comboBox1.Text.Split('-')[0];
-            CategoriaCandidato.DeleteCandidatos(Connection, id);
-
+            CategoriaCandidato.DeleteCandidatos(Connection, categoriaSelecionada.ID.ToString());
             this.DataShow();
         }
 
@@ -111,11 +103,7 @@ namespace SistemaVotacao.UI
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (comboBox1.Text == String.Empty || comboBox1.Text == "")
-                return;
-
-            string id = comboBox1.Text.Split('-')[0];
-            CategoriaCandidato.DeleteCandidatos(Connection, id);
+            CategoriaCandidato.DeleteCandidatos(Connection, categoriaSelecionada.ID.ToString());
 
             dataGridView1.EndEdit();
             dataGridView1.CommitEdit(new DataGridViewDataErrorContexts());
@@ -123,12 +111,12 @@ namespace SistemaVotacao.UI
 
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
-                string catId = id;
-                string matricula = row.Cells[COLUMN_OPERARIO].Value.ToString().Split('-')[0].Trim();
+                string catId = categoriaSelecionada.ID.ToString();
+                string matricula = row.Cells[COLUMN_NOME].Value.ToString().Split('-')[0].Trim();
                 bool ativo = (bool)row.Cells[COLUMN_ATIVO].Value;
                 CategoriaCandidato cat = new CategoriaCandidato()
                 {
-                    IdCategoria = int.Parse(id),
+                    IdCategoria = int.Parse(categoriaSelecionada.ID.ToString()),
                     Matricula = matricula,
                     Ativo = ativo ? 'S' : 'N',
                 };
@@ -146,6 +134,53 @@ namespace SistemaVotacao.UI
                 dataGridView1.Rows[row.Index].Cells[COLUMN_ATIVO].Value = funcaoCheckAll;
             }
             funcaoCheckAll = !funcaoCheckAll;
+        }
+
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            if (e.ColumnIndex == COLUMN_REMOVER)
+            {
+                string matricula = dataGridView1.Rows[e.RowIndex].Cells[COLUMN_NOME].Value.ToString().Split('-')[0].Trim();
+
+                if (CategoriaCandidato.RemoverCandidatoDaCategoria(Connection, this.categoriaSelecionada.ID, matricula))
+                {
+                    MessageBox.Show("Removido com sucesso!");
+                    this.DataShow();
+                }
+            }
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            var candidatosAtuais = CategoriaCandidato.Listar(Connection, categoriaSelecionada.ID.ToString());
+            var operarios = SistemaVotacao.MODELS.Operario.Listar(Connection);
+
+            operarios = operarios
+                .Where(x => !string.IsNullOrEmpty(x.CodigoVoto))
+                .ToList();
+
+            var delta = operarios
+                .Where(x => !candidatosAtuais.Any(c => c.Matricula == x.Matricula))
+                .ToList();
+
+            int countAdicionados = 0;
+            foreach (var item in delta)
+            {
+                CategoriaCandidato c = new CategoriaCandidato();
+                c.IdCategoria = categoriaSelecionada.ID;
+                c.Ativo = 'S';
+                c.Matricula = item.Matricula;
+                c.Save(Connection);
+                countAdicionados++;
+            }
+            if (countAdicionados > 0)
+                MessageBox.Show($"Adicionado mais {countAdicionados} candidato(s) à categoria atual.", "Sucesso");
+            else
+                MessageBox.Show($"Nenhum candidato recém cadastrado foi encontrado", "Informação");
+            DataShow();
         }
     }
 }

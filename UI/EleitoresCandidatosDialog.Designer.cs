@@ -39,6 +39,7 @@
             this.Excluir = new System.Windows.Forms.DataGridViewButtonColumn();
             this.btnAddCandidato = new System.Windows.Forms.Button();
             this.btnSair = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.tbl)).BeginInit();
             this.SuspendLayout();
             // 
@@ -59,11 +60,11 @@
             this.CodigoVoto,
             this.Editar,
             this.Excluir});
-            this.tbl.Location = new System.Drawing.Point(12, 44);
+            this.tbl.Location = new System.Drawing.Point(12, 49);
             this.tbl.Name = "tbl";
             this.tbl.ReadOnly = true;
             this.tbl.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.tbl.Size = new System.Drawing.Size(750, 440);
+            this.tbl.Size = new System.Drawing.Size(750, 435);
             this.tbl.TabIndex = 11;
             this.tbl.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.tbl_CellClick);
             this.tbl.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.tbl_CellContentClick);
@@ -155,11 +156,22 @@
             this.btnSair.UseVisualStyleBackColor = true;
             this.btnSair.Click += new System.EventHandler(this.button1_Click);
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(445, 12);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(317, 26);
+            this.label1.TabIndex = 12;
+            this.label1.Text = "Para os eleitores, a primeira coluna refere-se ao Setor de trabalho \r\ne para os c" +
+    "andidatos, refere-se ao Partido.\r\n";
+            // 
             // EleitoresCandidatosDialog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(774, 496);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnSair);
             this.Controls.Add(this.btnAddCandidato);
             this.Controls.Add(this.tbl);
@@ -169,6 +181,7 @@
             this.Load += new System.EventHandler(this.OperariosDialog_Load);
             ((System.ComponentModel.ISupportInitialize)(this.tbl)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -185,5 +198,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn CodigoVoto;
         private System.Windows.Forms.DataGridViewButtonColumn Editar;
         private System.Windows.Forms.DataGridViewButtonColumn Excluir;
+        private System.Windows.Forms.Label label1;
     }
 }

@@ -86,6 +86,19 @@ namespace SistemaVotacao.MODELS
                     return command.ExecuteNonQuery() > 0;
                 }
             }
+            catch (OracleException ex)
+            {
+                switch (ex.Number)
+                {
+                    case 2292:
+                        MessageBox.Show("Este eleitor/candidato está vinculado em uma categoria ou possui votações registradas em seu nome.\n\nRemova todos os vínculos e tente novamente.");
+                        return false;
+
+                    default:
+                        MessageBox.Show(ex.Message);
+                        return false;
+                }
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);

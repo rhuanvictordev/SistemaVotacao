@@ -20,19 +20,32 @@ namespace SistemaVotacao.UI
         public BaseDialog()
         {
             InitializeComponent();
-            Connection = ModuloConexao.Conectar();
+        }
+
+        public BaseDialog(OracleConnection conn)
+        {
+            InitializeComponent();
+            this.Connection = conn;
         }
 
         public void Show(BaseDialog parent)
         {
-            this.Connection = parent.Connection;
-            this.Show();
+            if (ModuloConexao.TestarConexaoOracle(parent.Connection))
+                Connection = parent.Connection;
+            else
+                Connection = ModuloConexao.Conectar();
+
+            base.Show();
         }
 
-        public void ShowDialog(BaseDialog parent)
+        public DialogResult ShowDialog(BaseDialog parent)
         {
-            this.Connection = parent.Connection;
-            this.Show();
+            if (ModuloConexao.TestarConexaoOracle(parent.Connection))
+                Connection = parent.Connection;
+            else
+                Connection = ModuloConexao.Conectar();
+
+            return base.ShowDialog();
         }
     }
 }

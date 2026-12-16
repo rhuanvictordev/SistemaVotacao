@@ -21,7 +21,7 @@ namespace SistemaVotacao
         public string MatriculaVotando = "";
         public string Nome = "";
 
-        public MenuDialog(OracleConnection conn)
+        public MenuDialog(OracleConnection conn) : base(conn)
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
@@ -42,7 +42,7 @@ namespace SistemaVotacao
         {
             MatriculaDialog dialog = new MatriculaDialog(this);
             dialog.WindowState = FormWindowState.Maximized;
-            if (dialog.ShowDialog() == DialogResult.Yes)
+            if (dialog.ShowDialog(this) == DialogResult.Yes)
             {
                 var categorias = Categoria.Listar(Connection);
                 int count = categorias.Count();
@@ -52,7 +52,7 @@ namespace SistemaVotacao
                 {
                     VotaDialog v = new VotaDialog(categorias[i], MatriculaVotando, (count -1 == i));
                     v.WindowState = FormWindowState.Maximized;
-                    v.ShowDialog();
+                    v.ShowDialog(this);
                 }
                 try 
                 {
@@ -65,7 +65,6 @@ namespace SistemaVotacao
                 f.WindowState = FormWindowState.Maximized;
                 f.ShowDialog();
             }
-            panel1.Visible = false;
         }
 
         private void MenuDialog_Load(object sender, EventArgs e)
@@ -81,19 +80,19 @@ namespace SistemaVotacao
         private void button4_Click(object sender, EventArgs e)
         {
             CategoriasDialog dialog = new CategoriasDialog();
-            dialog.ShowDialog();
+            dialog.ShowDialog(this);
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            CategoriaCandidatosDialog dialog = new CategoriaCandidatosDialog();
-            dialog.ShowDialog();
+            /*CategoriaCandidatosDialog dialog = new CategoriaCandidatosDialog();
+            dialog.ShowDialog(this);*/
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             EleitoresCandidatosDialog dialog = new EleitoresCandidatosDialog();
-            dialog.ShowDialog();
+            dialog.ShowDialog(this);
         }
 
         private void button7_Click(object sender, EventArgs e)
@@ -111,7 +110,7 @@ namespace SistemaVotacao
         {
             ReportDialog dialog = new ReportDialog();
             dialog.WindowState = FormWindowState.Maximized;
-            dialog.ShowDialog();
+            dialog.ShowDialog(this);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)

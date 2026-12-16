@@ -81,10 +81,13 @@ namespace SistemaVotacao.UI
                 Operario o = new Operario();
                 if (o.Load(Connection, id))
                 {
-                    if (o.Delete(Connection))
+                    if (MessageBox.Show("Tem certeza que deseja excluir este registro?", "Confirmação", MessageBoxButtons.YesNo) == DialogResult.Yes)
                     {
-                        MessageBox.Show("Operário removido com sucesso!", "Informação");
-                        DataShow();
+                        if (o.Delete(Connection))
+                        {
+                            MessageBox.Show("Operário removido com sucesso!", "Informação");
+                            DataShow();
+                        }
                     }
                 }
             }
@@ -112,7 +115,7 @@ namespace SistemaVotacao.UI
                 if (o.Load(Connection, id))
                 {
                     CadastroCandidatoDialog dlg = new CadastroCandidatoDialog(o);
-                    if (dlg.ShowDialog() == DialogResult.Yes)
+                    if (dlg.ShowDialog(this) == DialogResult.Yes)
                     {
                         this.DataShow();
                     }
@@ -123,7 +126,7 @@ namespace SistemaVotacao.UI
         private void btnAddCandidato_Click(object sender, EventArgs e)
         {
             CadastroCandidatoDialog dialog = new CadastroCandidatoDialog();
-            if (dialog.ShowDialog() == DialogResult.Yes)
+            if (dialog.ShowDialog(this) == DialogResult.Yes)
             {
                 this.DataShow();
             }

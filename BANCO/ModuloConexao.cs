@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +24,26 @@ namespace SistemaVotacao.BANCO
             {
                 Console.WriteLine("Erro de conexao com o banco de dados: " + ex.Message);
                 return null;
+            }
+        }
+
+        public static bool TestarConexaoOracle(OracleConnection conn)
+        {
+            if (conn == null || conn.State != ConnectionState.Open)
+                return false;
+
+            try
+            {
+                using (var command = conn.CreateCommand())
+                {
+                    command.CommandText = "SELECT 1 FROM DUAL";
+                    command.ExecuteScalar();
+                    return true;
+                }
+            }
+            catch (OracleException)
+            {
+                return false;
             }
         }
 

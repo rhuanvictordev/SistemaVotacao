@@ -19,29 +19,27 @@ namespace SistemaVotacao
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-
             OracleConnection conn = ModuloConexao.Conectar();
+            
             if (conn == null)
             {
-                MessageBox.Show("Erro de conexão com o banco de dados");
+                MessageBox.Show("Erro ao conectar-se com o banco de dados");
                 return;
             }
-            else 
-            {
-                try 
-                {
-                    string path_USERDATA = Path.Combine(AppContext.BaseDirectory, "USERDATA");
-                    if (!Directory.Exists(path_USERDATA))
-                        Directory.CreateDirectory(path_USERDATA);
-                } 
-                catch (Exception ex) 
-                {
-                    MessageBox.Show(ex.Message);
-                    return;
-                }
 
-                Application.Run(new MenuDialog(conn));
+            try
+            {
+                string pastaUSERDATA = Path.Combine(AppContext.BaseDirectory, "USERDATA");
+                if (!Directory.Exists(pastaUSERDATA))
+                    Directory.CreateDirectory(pastaUSERDATA);
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return;
+            }
+
+            Application.Run(new MenuDialog(conn));
         }
     }
 }

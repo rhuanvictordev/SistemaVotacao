@@ -24,6 +24,26 @@ namespace SistemaVotacao.MODELS
         }
 
 
+        public static bool RemoverCandidatoDaCategoria(OracleConnection conn, int Idcategoria, string matricula)
+        {
+            try
+            {
+                using (var command = conn.CreateCommand())
+                {
+                    command.BindByName = true;
+                    command.CommandText = "DELETE FROM CATEGORIA_CANDIDATOS WHERE IDCATEGORIA = :IDCAT AND MATRICULA = :MAT";
+                    command.Parameters.Add("IDCAT", OracleDbType.Int32).Value = Idcategoria;
+                    command.Parameters.Add("MAT", OracleDbType.Varchar2).Value = matricula;
+                    return command.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.StackTrace);
+                return false;
+            }
+        }
+
         public bool Save(OracleConnection conn)
         {
             try

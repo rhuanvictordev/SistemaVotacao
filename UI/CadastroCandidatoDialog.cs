@@ -28,6 +28,7 @@ namespace SistemaVotacao.UI
         {
             InitializeComponent();
             this.operarioEditando = o;
+            this.Text = "Editar Cadastro";
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -36,7 +37,7 @@ namespace SistemaVotacao.UI
             {
                 dialog.Filter = "Imagens (*.jpg;*.png)|*.jpg;*.png";
 
-                if (dialog.ShowDialog() == DialogResult.OK)
+                if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
                     // Lê o arquivo e armazena na memória
                     imagemBytes = File.ReadAllBytes(dialog.FileName);
@@ -112,6 +113,15 @@ namespace SistemaVotacao.UI
                         }
                         catch { }
                     }
+                    else 
+                    {
+                        try
+                        {
+                            if (File.Exists(imgPath))
+                                File.Delete(imgPath);
+                        }
+                        catch { }
+                    }
                     MessageBox.Show("Salvo com sucesso");
                     this.DialogResult = DialogResult.Yes;
                     this.Close();
@@ -170,6 +180,11 @@ namespace SistemaVotacao.UI
         private void button2_Click(object sender, EventArgs e)
         {
             pictureBox1.Image = null;
+        }
+
+        private void btnSair_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

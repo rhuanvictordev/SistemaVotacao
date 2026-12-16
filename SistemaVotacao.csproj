@@ -120,6 +120,12 @@
     <Compile Include="UI\CategoriasDialog.Designer.cs">
       <DependentUpon>CategoriasDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\CdastroCategoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\CdastroCategoria.Designer.cs">
+      <DependentUpon>CdastroCategoria.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\FimDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -175,6 +181,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\CategoriasDialog.resx">
       <DependentUpon>CategoriasDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\CdastroCategoria.resx">
+      <DependentUpon>CdastroCategoria.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\FimDialog.resx">
       <DependentUpon>FimDialog.cs</DependentUpon>

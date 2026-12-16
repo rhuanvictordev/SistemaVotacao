@@ -69,7 +69,7 @@
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(149, 68);
             this.button4.TabIndex = 3;
-            this.button4.Text = "Categorias de Votação";
+            this.button4.Text = "Categorias e Candidatos ativos";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
@@ -79,9 +79,9 @@
             this.button7.BackColor = System.Drawing.Color.Orange;
             this.button7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.button7.Location = new System.Drawing.Point(832, 3);
+            this.button7.Location = new System.Drawing.Point(677, 3);
             this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(149, 32);
+            this.button7.Size = new System.Drawing.Size(149, 68);
             this.button7.TabIndex = 6;
             this.button7.Text = "APAGAR VOTOS";
             this.button7.UseVisualStyleBackColor = false;
@@ -91,9 +91,9 @@
             // 
             this.button8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.button8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button8.Location = new System.Drawing.Point(832, 39);
+            this.button8.Location = new System.Drawing.Point(832, 3);
             this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(149, 32);
+            this.button8.Size = new System.Drawing.Size(149, 68);
             this.button8.TabIndex = 7;
             this.button8.Text = "RESULTADO";
             this.button8.UseVisualStyleBackColor = true;
